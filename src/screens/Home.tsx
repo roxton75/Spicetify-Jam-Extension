@@ -50,7 +50,7 @@ export default function Home({
     <div className="party-panel-inner">
       <style>{HOME_STYLES}</style>
 
-      <PartyHeader title="Party" onClose={onClose} />
+      <PartyHeader title="Home" onClose={onClose} />
 
       <div className="party-content">
         <PartyIcon />

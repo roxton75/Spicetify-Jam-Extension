@@ -25,17 +25,16 @@ import { startMemberPlayerSync, stopMemberPlayerSync } from "../lib/player";
 
 import {
   ArrowLeft,
-  Copy,
-  Check,
   UsersFour,
   Crown,
   MusicNote,
   WifiHigh,
   UsersIcon,
-  User,
   HourglassIcon,
   VinylRecordIcon,
 } from "@phosphor-icons/react";
+
+import { Copy, Check, User } from "lucide-react";
 
 // Lobby-specific styles. Shared/global styles live in ../styles/party.css.
 const LOBBY_STYLES = `
@@ -72,79 +71,60 @@ const LOBBY_STYLES = `
    PARTY CODE
    ========================================================= */
 
-.party-code-section {
+.party-code-row {
   display: flex;
-  flex-direction: column;
   align-items: center;
-
-  padding: 10px 0 20px;
-
-  text-align: center;
-}
-
-.party-code-label {
-  margin-bottom: 7px;
-
-  color: #a7a7a7;
-
-  font-size: 11px;
-  font-weight: 700;
-
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  gap: 8px;
 }
 
 .party-code-value {
   color: #ffffff;
 
-  font-size: 27px;
+  font-size: 20px;
   font-weight: 800;
 
   line-height: 1;
 
   letter-spacing: 0.13em;
-
-  padding-left: 0.13em;
 }
 
-.party-copy-button {
-  height: 30px;
+.party-code-copy-button {
+  width: 28px;
+  height: 28px;
 
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
 
-  gap: 6px;
-
-  margin-top: 11px;
-
-  padding: 0 12px;
-
   border: 0;
-  border-radius: 500px;
+  border-radius: 50%;
 
   background: #2a2a2a;
-
   color: #ffffff;
-
-  font-family: inherit;
-
-  font-size: 13px;
-  font-weight: 700;
 
   cursor: pointer;
 
+  opacity: 0;
+  transform: scale(0.8);
   transition:
-    background-color 120ms ease,
-    transform 120ms ease;
+    opacity 120ms ease,
+    transform 120ms ease,
+    background-color 120ms ease;
 }
 
-.party-copy-button:hover {
-  background: #333333;
+.party-code-row:hover .party-code-copy-button,
+.party-code-row:focus-within .party-code-copy-button {
+  opacity: 1;
+  transform: scale(1);
+  background: #3a3a3a;
 }
 
-.party-copy-button:active {
-  transform: scale(0.97);
+.party-code-copy-button:active {
+  transform: scale(0.92);
+}
+
+.party-code-copy-button:hover {
+  background: #4a4a4a;
 }
 
 /* =========================================================
@@ -753,6 +733,7 @@ export default function Lobby({
       // Tell app.tsx that the party itself has ended.
       // This clears activeParty and returns the Party button
       // to its inactive state.
+      
       onEndParty();
     } catch (error) {
       console.error("[Party] Failed to end session:", error);
@@ -806,14 +787,26 @@ export default function Lobby({
 
       <div className="party-header">
         <div className="party-header-left">
-          {/* <button className="party-back" aria-label="Back" onClick={onBack}>
-            <ArrowLeft size={18} weight="bold" />
-          </button> */}
-
           <div>
-            <div className="party-eyebrow">Spotify Party</div>
+            <div className="party-eyebrow">PARTY CODE</div>
 
-            <h2>Party</h2>
+            <h2>
+              <div className="party-code-row">
+                <span className="party-code-value">{partyCode}</span>
+
+                <button
+                  className="party-code-copy-button"
+                  onClick={handleCopyCode}
+                  aria-label="Copy party code"
+                >
+                  {copied ? (
+                    <Check size={15} strokeWidth={2} stroke="#1ed760" />
+                  ) : (
+                    <Copy size={15} strokeWidth={2} stroke="white" />
+                  )}
+                </button>
+              </div>
+            </h2>
           </div>
         </div>
         {remainingSeconds !== null && (
@@ -829,7 +822,7 @@ export default function Lobby({
       <div className="party-lobby-content">
         {/* Party Code */}
 
-        <div className="party-code-section">
+        {/* <div className="party-code-section">
           <div className="party-code-label">PARTY CODE</div>
 
           <div className="party-code-value">{partyCode}</div>
@@ -849,7 +842,7 @@ export default function Lobby({
               </>
             )}
           </button>
-        </div>
+        </div> */}
 
         {/* Members */}
 
@@ -884,7 +877,7 @@ export default function Lobby({
                         className="party-member-avatar-image"
                       />
                     ) : (
-                      <User size={17} weight="regular" />
+                      <User size={17} stroke="2" />
                     )}
                   </div>
 

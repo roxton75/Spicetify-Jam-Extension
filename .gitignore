@@ -143,4 +143,7 @@ src/lib/env.generated.ts
 # SvelteKit build / generate output
 .svelte-kit
 
+CLAUDE.md
+PROG.md
+
 # End of https://www.toptal.com/developers/gitignore/api/node

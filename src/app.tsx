@@ -375,25 +375,6 @@ async function main() {
       return;
     }
 
-    // if (currentScreen === "lobby") {
-    //   partyRoot.render(
-    //     <Lobby
-    //       partyId={partyId}
-    //       partyCode={partyCode}
-    //       onBack={closeParty}
-    //       onEndParty={() => {
-    //         activeParty = null;
-    //         partyId = "";
-    //         partyCode = "";
-    //         partyUserCount = 0;
-
-    //         stopHostQueueSync();
-    //         updatePartyButton();
-    //         closeParty();
-    //       }}
-    //     />,
-    //   );
-    // }
     if (currentScreen === "lobby") {
       console.log("[Party DEBUG] Rendering Lobby:", {
         partyId,
@@ -517,31 +498,6 @@ async function main() {
     updatePartyButton();
   }
 
-  // function closeParty() {
-  //   stopOverlayPositionTracking();
-
-  //   if (partyRoot) {
-  //     partyRoot.unmount();
-  //     partyRoot = null;
-  //   }
-
-  //   if (partyOverlay) {
-  //     partyOverlay.remove();
-  //     partyOverlay = null;
-  //   }
-
-  //   /*
-  //    * Do NOT destroy the active party state here.
-  //    *
-  //    * The user may simply be closing the sidebar.
-  //    * The Party button must still be able to recover
-  //    * the active Lobby.
-  //    */
-  //   partyOpen = false;
-
-  //   updatePartyButton();
-  // }
-
   function closeParty() {
     console.log("[Party DEBUG] closeParty() CALLED");
     console.trace("[Party DEBUG] closeParty call stack");
@@ -572,7 +528,6 @@ async function main() {
 
     openParty();
   }
-
 
   function createPartyButton() {
     // Prevent duplicates

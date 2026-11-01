@@ -19,6 +19,9 @@ Spicetify Jam is a Spotify desktop client extension built with React, TypeScript
 - `types/`: TypeScript definitions (`spicetify.d.ts`, `party.ts`, etc.).
 - `utils/`: Utility functions (`generatePartyCode.ts`, etc.).
 
+## Session Log
+- **`PROG.md`** — Timestamped session-by-session handoff log. Read this at the start of each session to resume where the previous one left off.
+
 ## Build & Development Commands
 - `npm run build`: Build the production extension package using `spicetify-creator`.
 - `npm run build-local`: Build local bundled output (`dist/`) minified.
